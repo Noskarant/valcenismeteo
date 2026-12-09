@@ -133,7 +133,7 @@ let active=true,revision=0,controller=null,lastWeatherAt=0,records=new Map();
 // Date annoncée par le domaine, pas un état des remontées en temps réel.
 // Ne jamais déduire un indice d’avalanche de la météo ou des hauteurs de neige.
 const RISK_LABELS={1:'FAIBLE',2:'LIMITÉ',3:'MARQUÉ',4:'FORT',5:'TRÈS FORT'};
-const AVALANCHE_BULLETIN=null;
+const AVALANCHE_BULLETIN={"massif":"Haute-Maurienne","level":2,"lowerLevel":1,"threshold":2200,"issued":"2026-12-08T16:00:00+01:00","validUntil":"2026-12-09T18:00:00+01:00","url":"https://risque-avalanche.fr/massif/haute-maurienne"};
 function validAvalanche(b,now=Date.now()){
  return b?.massif==='Haute-Maurienne'&&Number.isInteger(b.level)&&b.level>=1&&b.level<=5&&
  Number.isFinite(Date.parse(b.issued))&&Number.isFinite(Date.parse(b.validUntil))&&
@@ -145,7 +145,7 @@ function updateAvalanche(){
  card.href=valid?b.url:'https://meteofrance.com/meteo-montagne/alpes-du-nord/risques-avalanche';
  if(valid){
   put('vdAvalanche',b.level+'/5');put('vdAvalancheLabel',RISK_LABELS[b.level]);
-  const detail='Haute-Maurienne · '+(b.lowerLevel&&b.threshold?'Au-dessus de '+fmt(b.threshold)+' m · '+b.lowerLevel+'/5 plus bas · ':'')+'Consulter le bulletin complet';
+  const detail='Haute-Maurienne · '+(b.lowerLevel&&b.threshold?'Au-dessus de '+fmt(b.threshold)+' m · '+b.lowerLevel+'/5 plus bas · ':'')+'Bulletin du 8 décembre 2026 à 16 h, valable jusqu’au 9 décembre à 18 h. Consulter le bulletin complet';
   card.title=detail;
   card.setAttribute('aria-label','Risque maximal d’avalanche '+b.level+' sur 5, '+RISK_LABELS[b.level]+'. '+detail);
  }else{
